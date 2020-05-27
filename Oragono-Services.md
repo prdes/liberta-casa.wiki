@@ -1,5 +1,5 @@
 
-# NickServ
+## NickServ
 
 
 
@@ -170,3 +170,114 @@ or other verification.
 
 
 
+## Chanserv
+
+This information can be generated using `/msg ChanServ help`
+
+
+
+### HELP Command
+
+Syntax: `HELP [command]`
+
+HELP returns information on the given command.
+
+
+
+### AMODE Command
+
+Syntax: `AMODE #channel [mode change] [account]`
+
+AMODE lists or modifies persistent mode settings that affect channel members.
+For example, AMODE #channel +o dan grants the the holder of the "dan"
+account the +o operator mode every time they join #channel. To list current
+accounts and modes, use AMODE #channel. Note that users are always
+referenced by their registered account names, not their nicknames.
+
+
+
+### CLEAR Command
+
+Syntax: `CLEAR #channel target`
+
+CLEAR removes users or settings from a channel. Specifically:
+
+CLEAR #channel users kicks all users except for you.
+CLEAR #channel access resets all stored bans, invites, ban exceptions,
+and persistent user-mode grants made with CS AMODE.
+
+
+
+### GET Command
+
+Syntax: `GET #channel <setting>`
+
+GET queries the current values of the channel settings. For more information
+on the settings and their possible values, see HELP SET.
+
+
+
+### INFO Command
+
+Syntax: `INFO #channel`
+
+INFO displays info about a registered channel.
+
+
+
+### OP Command
+
+Syntax: `OP #channel [nickname]`
+
+OP makes the given nickname, or yourself, a channel admin. You can only use
+this command if you're the founder of the channel.
+
+
+
+### REGISTER Command
+
+Syntax: `REGISTER #channel`
+
+REGISTER lets you own the given channel. If you rejoin this channel, you'll be
+given admin privs on it. Modes set on the channel and the topic will also be
+remembered.
+
+
+
+### SET Command
+
+Syntax: `SET #channel <setting> <value>`
+
+SET modifies a channel's settings. The following settings are available:
+
+HISTORY
+'history' lets you control how channel history is stored. Your options are:
+
+1. 'off'        [no history]
+2. 'ephemeral'  [a limited amount of temporary history, not stored on disk]
+3. 'on'         [history stored in a permanent database, if available]
+4. 'default'    [use the server default]
+
+
+
+### TRANSFER Command
+
+Syntax: `TRANSFER [accept] #channel user [code]`
+
+TRANSFER transfers ownership of a channel from one user to another.
+To prevent accidental transfers, a verification code is required. For
+example, TRANSFER #channel alice displays the required confirmation
+code, then TRANSFER #channel alice 2930242125 initiates the transfer.
+Unless you are an IRC operator with the correct permissions, alice must
+then accept the transfer, which she can do with TRANSFER accept #channel.
+To cancel a pending transfer, transfer the channel to yourself.
+
+
+
+### UNREGISTER Command
+
+Syntax: `UNREGISTER #channel [code]`
+
+UNREGISTER deletes a channel registration, allowing someone else to claim it.
+To prevent accidental unregistrations, a verification code is required;
+invoking the command without a code will display the necessary code.
